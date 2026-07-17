@@ -27,8 +27,8 @@ defmodule RecipesWeb.UserLoginFeatureTest do
     assert conn
            |> visit("/recipes")
            |> login(user.email, password)
-           |> assert_has("#flash")
-           |> click("#flash")
+           |> assert_has("#flash-info")
+           |> click("#flash-info")
            |> click_link("Log out")
            |> assert_has("a", text: "Log in")
            |> assert_path("/")

@@ -82,9 +82,9 @@ defmodule RecipesWeb.RecipesLive do
   defp search_bar(assigns) do
     ~H"""
     <div data-test="search-bar" class="flex gap-2 mb-2 items-baseline content-center">
-      <.simple_form for={@form_data} phx-change="change-query" class="flex-1">
+      <.form for={@form_data} phx-change="change-query" id="search-form" class="flex-1">
         <.input type="text" field={@form_data[:query]} placeholder={gettext("Search")} />
-      </.simple_form>
+      </.form>
       <button type="button" phx-click="clear-search" data-test="clear-search-button">
         <.icon name="hero-x-mark" />
       </button>

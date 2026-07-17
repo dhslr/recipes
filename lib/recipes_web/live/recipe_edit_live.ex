@@ -131,7 +131,7 @@ defmodule RecipesWeb.RecipeEditLive do
     ~H"""
     <.icon
       name="hero-trash"
-      class="bg-red-500 h-6 w-6 transition-transform transform hover:scale-105"
+      class="bg-red-500 h-6 w-6 transition-transform hover:scale-105"
     />
     """
   end

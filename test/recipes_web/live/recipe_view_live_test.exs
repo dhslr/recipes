@@ -189,7 +189,7 @@ defmodule RecipesWeb.RecipeLiveTest do
                        {"phx-click", "change-servings"},
                        {"phx-value-servings", "5"}
                      ],
-                     [{"span", [{"class", "hero-plus-circle  w-8 h-8"}], []}]
+                     [{"span", [{"class", "hero-plus-circle w-8 h-8"}], []}]
                    }
                  ]
                }
@@ -239,7 +239,7 @@ defmodule RecipesWeb.RecipeLiveTest do
                        {"phx-click", "change-servings"},
                        {"phx-value-servings", "4"}
                      ],
-                     [{"span", [{"class", "hero-plus-circle  w-8 h-8"}], []}]
+                     [{"span", [{"class", "hero-plus-circle w-8 h-8"}], []}]
                    }
                  ]
                }
@@ -289,7 +289,7 @@ defmodule RecipesWeb.RecipeLiveTest do
                        {"phx-click", "change-servings"},
                        {"phx-value-servings", "2"}
                      ],
-                     [{"span", [{"class", "hero-plus-circle  w-8 h-8"}], []}]
+                     [{"span", [{"class", "hero-plus-circle w-8 h-8"}], []}]
                    }
                  ]
                }
@@ -334,7 +334,7 @@ defmodule RecipesWeb.RecipeLiveTest do
                        {"phx-click", "change-servings"},
                        {"phx-value-servings", "18"}
                      ],
-                     [{"span", [{"class", "hero-plus-circle  w-8 h-8"}], []}]
+                     [{"span", [{"class", "hero-plus-circle w-8 h-8"}], []}]
                    }
                  ]
                }
@@ -405,12 +405,12 @@ defmodule RecipesWeb.RecipeLiveTest do
                    [
                      {"li", [{"class", ""}],
                       [
-                        {"span", [{"class", "font-small bg-zinc-100 rounded-xl border p-1"}],
+                        {"span", [{"class", "badge badge-ghost"}],
                          [tag1.name]}
                       ]},
                      {"li", [{"class", ""}],
                       [
-                        {"span", [{"class", "font-small bg-zinc-100 rounded-xl border p-1"}],
+                        {"span", [{"class", "badge badge-ghost"}],
                          [tag2.name]}
                       ]}
                    ]}

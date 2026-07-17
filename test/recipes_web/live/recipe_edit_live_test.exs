@@ -78,7 +78,7 @@ defmodule RecipesWeb.RecipeEditLiveTest do
                         {"name", "recipe[ingredients_order][]"},
                         {"class", "hidden"}
                       ], []},
-                     {"span", [{"class", "hero-plus-circle"}], []},
+                     {"span", [{"class", "hero-plus-circle size-4"}], []},
                      " add\n    "
                    ]}
                 ]}

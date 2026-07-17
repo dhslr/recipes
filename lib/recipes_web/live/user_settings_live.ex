@@ -12,7 +12,7 @@ defmodule RecipesWeb.UserSettingsLive do
 
     <div class="space-y-12 divide-y">
       <div>
-        <.simple_form
+        <.form
           for={@email_form}
           id="email_form"
           phx-submit="update_email"
@@ -28,13 +28,11 @@ defmodule RecipesWeb.UserSettingsLive do
             value={@email_form_current_password}
             required
           />
-          <:actions>
-            <.button phx-disable-with="Changing...">Change Email</.button>
-          </:actions>
-        </.simple_form>
+          <.button phx-disable-with="Changing...">Change Email</.button>
+        </.form>
       </div>
       <div>
-        <.simple_form
+        <.form
           for={@password_form}
           id="password_form"
           action={~p"/users/log_in?_action=password_updated"}
@@ -64,10 +62,8 @@ defmodule RecipesWeb.UserSettingsLive do
             value={@current_password}
             required
           />
-          <:actions>
-            <.button phx-disable-with="Changing...">Change Password</.button>
-          </:actions>
-        </.simple_form>
+          <.button phx-disable-with="Changing...">Change Password</.button>
+        </.form>
       </div>
     </div>
     """

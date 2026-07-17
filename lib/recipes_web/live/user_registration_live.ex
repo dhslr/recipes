@@ -18,7 +18,7 @@ defmodule RecipesWeb.UserRegistrationLive do
         </:subtitle>
       </.header>
 
-      <.simple_form
+      <.form
         for={@form}
         id="registration_form"
         phx-submit="save"
@@ -34,10 +34,8 @@ defmodule RecipesWeb.UserRegistrationLive do
         <.input field={@form[:email]} type="email" label="Email" required />
         <.input field={@form[:password]} type="password" label="Password" required />
 
-        <:actions>
-          <.button phx-disable-with="Creating account..." class="w-full">Create an account</.button>
-        </:actions>
-      </.simple_form>
+        <.button phx-disable-with="Creating account..." class="w-full">Create an account</.button>
+      </.form>
     </div>
     """
   end

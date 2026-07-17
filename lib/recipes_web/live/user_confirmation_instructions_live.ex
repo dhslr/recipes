@@ -11,14 +11,12 @@ defmodule RecipesWeb.UserConfirmationInstructionsLive do
         <:subtitle>We'll send a new confirmation link to your inbox</:subtitle>
       </.header>
 
-      <.simple_form for={@form} id="resend_confirmation_form" phx-submit="send_instructions">
+      <.form for={@form} id="resend_confirmation_form" phx-submit="send_instructions">
         <.input field={@form[:email]} type="email" placeholder="Email" required />
-        <:actions>
-          <.button phx-disable-with="Sending..." class="w-full">
+        <.button phx-disable-with="Sending..." class="w-full">
             Resend confirmation instructions
-          </.button>
-        </:actions>
-      </.simple_form>
+        </.button>
+      </.form>
 
       <p class="text-center mt-4">
         <.link href={~p"/users/register"}>Register</.link>

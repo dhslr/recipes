@@ -55,8 +55,7 @@ defmodule RecipesWeb.RecipeViewLive do
   attr(:description, :string, required: true)
 
   def description(assigns) do
-    {:ok, html_doc, []} = Earmark.as_html(assigns.description, compact_output: true, eex: true)
-    assigns = assign(assigns, :description, html_doc)
+    assigns = assign(assigns, :description, MDEx.to_html!(assigns.description))
 
     ~H"""
     <.sub_header text={gettext("Preparation")} class="my-3" />
@@ -144,7 +143,7 @@ defmodule RecipesWeb.RecipeViewLive do
           phx-click="change-servings"
           phx-value-servings={max(1, assigns.servings - 1)}
         >
-          <.icon name="hero-minus-circle w-8 h-8" />
+          <.icon name="hero-minus-circle" class="w-8 h-8" />
         </button>
         <span class="w-8 text-center">{@servings}</span>
         <button
@@ -153,7 +152,7 @@ defmodule RecipesWeb.RecipeViewLive do
           phx-click="change-servings"
           phx-value-servings={assigns.servings + 1}
         >
-          <.icon name="hero-plus-circle  w-8 h-8" />
+          <.icon name="hero-plus-circle" class="w-8 h-8" />
         </button>
       </div>
       <div class="text-center">{gettext("Servings")}</div>
