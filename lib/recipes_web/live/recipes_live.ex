@@ -25,26 +25,32 @@ defmodule RecipesWeb.RecipesLive do
 
     ~H"""
     <.main_content>
-      <.search_bar form_data={@form_data} />
-      <.tag_cloud tags={@tags} />
-      <div class="flex flex-wrap gap-5 justify-evenly">
-        <div
-          :for={recipe <- @filtered_recipes}
-          id={"recipe_#{recipe.id}"}
-          class="bg-slate-100 p-2 rounded-xl"
-          data-test="recipe"
-        >
-          <.link navigate={~p"/recipes/#{recipe.id}"} class="text-center break-words block w-[320px]">
-            <.main_photo photo={Recipe.first_photo(recipe)} />
-            <label class="text-center mt-1 p-1" for={"recipe_#{recipe.id}"}>
-              {recipe.title}
-            </label>
-            <div class="text-sm text-slate-600" data-test="tags">
-              {Enum.map(recipe.tags, & &1.name) |> Enum.join(", ")}
-            </div>
-          </.link>
+      <div class="flex flex-col gap-4">
+        <.search_bar form_data={@form_data} />
+        <.tag_cloud tags={@tags} />
+        <div class="flex flex-wrap gap-5 justify-evenly">
+          <div
+            :for={recipe <- @filtered_recipes}
+            id={"recipe_#{recipe.id}"}
+            class="bg-slate-100 p-2 rounded-xl"
+            data-test="recipe"
+          >
+            <.link
+              navigate={~p"/recipes/#{recipe.id}"}
+              class="text-center break-words block w-[320px]"
+            >
+              <.main_photo photo={Recipe.first_photo(recipe)} />
+              <label class="text-center mt-1 p-1" for={"recipe_#{recipe.id}"}>
+                {recipe.title}
+              </label>
+              <div class="text-sm text-slate-600" data-test="tags">
+                {Enum.map(recipe.tags, & &1.name) |> Enum.join(", ")}
+              </div>
+            </.link>
+          </div>
         </div>
       </div>
+
       <:action position="right">
         <.label_button
           href={~p(/recipes/new)}
@@ -71,7 +77,7 @@ defmodule RecipesWeb.RecipesLive do
 
   defp tag_cloud(assigns) do
     ~H"""
-    <div class="flex gap-3 justify-center max-w-40 mb-10 flex-wrap" data-test="tag-cloud">
+    <div class="flex gap-3 justify-center flex-wrap" data-test="tag-cloud">
       <a :for={tag <- @tags} phx-click="click-tag" phx-value-tag-name={tag.name} href="#">
         <.tag name={tag.name} />
       </a>
@@ -81,7 +87,7 @@ defmodule RecipesWeb.RecipesLive do
 
   defp search_bar(assigns) do
     ~H"""
-    <div data-test="search-bar" class="flex gap-2 mb-2 items-baseline content-center">
+    <div data-test="search-bar" class="flex gap-2 items-baseline content-center">
       <.form for={@form_data} phx-change="change-query" id="search-form" class="flex-1">
         <.input type="text" field={@form_data[:query]} placeholder={gettext("Search")} />
       </.form>
