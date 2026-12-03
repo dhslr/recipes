@@ -70,6 +70,11 @@ defmodule RecipesWeb.RecipeEditLiveTest do
                   {"phx-hook", "Sortable"}
                 ],
                 [
+                  {"label",
+                   [
+                     {"for", "ingredients"},
+                     {"class", "block text-sm font-semibold leading-6 mb-1"}
+                   ], ["\n  Ingredients\n"]},
                   {"label", [{"class", "float-right cursor-pointer my-2"}],
                    [
                      {"input",
@@ -79,7 +84,7 @@ defmodule RecipesWeb.RecipeEditLiveTest do
                         {"class", "hidden"}
                       ], []},
                      {"span", [{"class", "hero-plus-circle size-4"}], []},
-                     " add\n    "
+                     " add\n      "
                    ]}
                 ]}
              ] =

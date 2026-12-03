@@ -405,13 +405,11 @@ defmodule RecipesWeb.RecipeLiveTest do
                    [
                      {"li", [{"class", ""}],
                       [
-                        {"span", [{"class", "badge badge-ghost"}],
-                         [tag1.name]}
+                        {"span", [{"class", "badge badge-ghost"}], [tag1.name]}
                       ]},
                      {"li", [{"class", ""}],
                       [
-                        {"span", [{"class", "badge badge-ghost"}],
-                         [tag2.name]}
+                        {"span", [{"class", "badge badge-ghost"}], [tag2.name]}
                       ]}
                    ]}
                 ]}
