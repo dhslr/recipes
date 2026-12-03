@@ -12,7 +12,7 @@ defmodule Recipes.Scraper.Chefkoch do
 
   @impl true
   def scrape(url) do
-    with {:ok, %{body: body, status_code: 200}} <- HttpClient.get(url),
+    with {:ok, %{body: body, status: 200}} <- HttpClient.get(url),
          {:ok, recipe_data} <- extract_recipe_data(body),
          {:ok, recipe_json_data} <- Jason.decode(recipe_data),
          {:ok, scraped_recipe} <- to_scraped_recipe(recipe_json_data) do

@@ -50,8 +50,8 @@ defmodule RecipesWeb.NewImportLiveTest do
                    "p",
                    [{"class", "alert alert-danger"}],
                    [
-                     "\n    Error when importing the recipe: \n    ",
-                     {"emph", [], ["\n      A helpful error message\n    "]}
+                     "\n      Error when importing the recipe: \n      ",
+                     {"emph", [], ["\n        A helpful error message\n      "]}
                    ]
                  }
                ]

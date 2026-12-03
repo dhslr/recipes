@@ -119,19 +119,21 @@ defmodule RecipesWeb.RecipeEditLive do
         <% end %>
       </ul>
       <%!-- TODO use mechanism like in ingredients for adding --%>
-      <label class="cursor-pointer float-right">
-        <.icon name="hero-plus-circle" /> {gettext("add")}
+      <label class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-dashed border-primary/40 bg-base-300/50 px-4 py-2 text-sm font-semibold text-primary hover:border-primary hover:bg-primary/10 transition-colors">
+        <.icon name="hero-plus-circle" class="size-5" /> {gettext("add")}
         <.live_file_input upload={@uploads.photo} class="hidden" />
       </label>
     </section>
     """
   end
 
+  attr :class, :string, default: nil
+
   defp trash_icon(assigns) do
     ~H"""
     <.icon
       name="hero-trash"
-      class="bg-red-500 h-6 w-6 transition-transform hover:scale-105"
+      class={"text-error hover:text-error/80 h-6 w-6 cursor-pointer transition-transform hover:scale-110 #{@class}"}
     />
     """
   end

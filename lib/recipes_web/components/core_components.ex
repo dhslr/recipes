@@ -60,7 +60,7 @@ defmodule RecipesWeb.CoreComponents do
       {@rest}
     >
       <div class={[
-        "alert w-80 sm:w-96 max-w-80 sm:max-w-96 text-wrap",
+        "alert w-80 sm:w-96 max-w-80 sm:max-w-96 text-wrap shadow-lg border border-current/25",
         @kind == :info && "alert-info",
         @kind == :error && "alert-error"
       ]}>
@@ -95,12 +95,16 @@ defmodule RecipesWeb.CoreComponents do
   slot :inner_block, required: true
 
   def button(%{rest: rest} = assigns) do
-    variants = %{"primary" => "btn-primary", nil => "btn-primary btn-soft"}
+    variants = %{"primary" => "btn-primary", nil => "btn-primary"}
     colors = %{"emerald" => "btn-success", "red" => "btn-error", nil => nil}
 
     assigns =
       assign_new(assigns, :class, fn ->
-        ["btn", Map.fetch!(variants, assigns[:variant]), Map.fetch!(colors, assigns[:color])]
+        [
+          "btn font-semibold tracking-wide shadow-md shadow-primary/20 hover:shadow-primary/40 transition-all",
+          Map.fetch!(variants, assigns[:variant]),
+          Map.fetch!(colors, assigns[:color])
+        ]
       end)
 
     if rest[:href] || rest[:navigate] || rest[:patch] do
@@ -136,12 +140,16 @@ defmodule RecipesWeb.CoreComponents do
 
   def label_button(assigns) do
     ~H"""
-    <.link navigate={@href}>
+    <.link :if={@href} navigate={@href}>
       <.button type={@type} class={@class} color={@color}>
         <.icon :if={@icon} name={@icon} class="mr-1" />
-        <label>{@label}</label>
+        <label class="cursor-pointer">{@label}</label>
       </.button>
     </.link>
+    <.button :if={!@href} type={@type} class={@class} color={@color}>
+      <.icon :if={@icon} name={@icon} class="mr-1" />
+      <label class="cursor-pointer">{@label}</label>
+    </.button>
     """
   end
 
@@ -325,10 +333,10 @@ defmodule RecipesWeb.CoreComponents do
     ~H"""
     <header class={[@class, @actions != [] && "flex items-center justify-between gap-6", "pb-4"]}>
       <div>
-        <h1 class="text-lg font-semibold leading-8">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-base-content leading-tight">
           {render_slot(@inner_block)}
         </h1>
-        <p :if={@subtitle != []} class="text-sm text-base-content/70">
+        <p :if={@subtitle != []} class="mt-1.5 text-sm text-base-content/75">
           {render_slot(@subtitle)}
         </p>
       </div>
@@ -447,7 +455,7 @@ defmodule RecipesWeb.CoreComponents do
       |> assign(:action_slot_class, "fixed bottom-4 flex gap-4 flex-col items-center z-40")
 
     ~H"""
-    <main class="mx-auto container max-w-4xl">
+    <div class="mx-auto container max-w-5xl pb-24">
       {render_slot(@inner_block)}
       <div class={[@action_slot_class, "left-4"]}>
         <%= for action <- @action_left do %>
@@ -459,7 +467,7 @@ defmodule RecipesWeb.CoreComponents do
           {render_slot(action)}
         <% end %>
       </div>
-    </main>
+    </div>
     """
   end
 
@@ -495,7 +503,7 @@ defmodule RecipesWeb.CoreComponents do
     <div class="fieldset mb-2">
       <label>
         <span :if={@label} class="label mb-1">{@label}</span>
-        <div class="border rounded-lg overflow-hidden">
+        <div class="border border-primary/35 rounded-lg overflow-hidden bg-base-100 focus-within:border-primary transition-colors">
           <div id={"#{@id}_command_bar"} />
           <.input id={@id} phx-hook="TinyMDE" type="textarea" field={@field} {@rest} />
         </div>
@@ -535,10 +543,10 @@ defmodule RecipesWeb.CoreComponents do
 
   def back(assigns) do
     ~H"""
-    <div class="mt-8">
+    <div class="mt-4 mb-2">
       <.link
         navigate={@navigate}
-        class="text-sm font-semibold leading-6 align-middle inline-flex items-center gap-1"
+        class="text-sm font-semibold leading-6 align-middle inline-flex items-center gap-1.5 text-primary hover:text-secondary transition-colors"
       >
         <.icon name="hero-arrow-left" class="size-4" />
         {render_slot(@inner_block)}

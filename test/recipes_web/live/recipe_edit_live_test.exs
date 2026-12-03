@@ -84,7 +84,7 @@ defmodule RecipesWeb.RecipeEditLiveTest do
                         {"class", "hidden"}
                       ], []},
                      {"span", [{"class", "hero-plus-circle size-4"}], []},
-                     " add\n      "
+                     " add\n        "
                    ]}
                 ]}
              ] =

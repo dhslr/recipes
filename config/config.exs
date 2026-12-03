@@ -13,6 +13,7 @@ config :recipes,
 # Configures the endpoint
 config :recipes, RecipesWeb.Endpoint,
   url: [host: "localhost"],
+  adapter: Bandit.PhoenixAdapter,
   render_errors: [
     formats: [html: RecipesWeb.ErrorHTML, json: RecipesWeb.ErrorJSON],
     layout: false

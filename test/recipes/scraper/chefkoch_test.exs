@@ -7,7 +7,7 @@ defmodule Recipes.Scraper.Chefkoch.Test do
   test "converts html file data into recipe" do
     Mox.expect(Recipes.HttpClient.Mock, :get, fn @url ->
       {:ok,
-       %{status_code: 200, body: File.read!("test/support/fixtures/scraper/chefkoch/recipe.html")}}
+       %{status: 200, body: File.read!("test/support/fixtures/scraper/chefkoch/recipe.html")}}
     end)
 
     assert {:ok, %{} = scraped_recipe} = Chefkoch.scrape(@url)
@@ -97,7 +97,7 @@ defmodule Recipes.Scraper.Chefkoch.Test do
 
   test "unexpected http status, error is returned" do
     Mox.expect(Recipes.HttpClient.Mock, :get, fn _ ->
-      {:ok, %{status_code: 400}}
+      {:ok, %{status: 400}}
     end)
 
     assert {:error, _} = Chefkoch.scrape(@url)
@@ -105,7 +105,7 @@ defmodule Recipes.Scraper.Chefkoch.Test do
 
   test "unexpected response, error is returned" do
     Mox.expect(Recipes.HttpClient.Mock, :get, fn _ ->
-      {:ok, %{status_code: 200, body: "unexpected"}}
+      {:ok, %{status: 200, body: "unexpected"}}
     end)
 
     assert {:error, _} = Chefkoch.scrape("")

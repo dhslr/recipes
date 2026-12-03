@@ -128,7 +128,7 @@ defmodule RecipesWeb.RecipeLiveTest do
       assert [
                {
                  "div",
-                 [{"class", "text-gray-500"}, {"data-test", "kcal"}],
+                 [{"class", "text-secondary/90 font-mono text-sm"}, {"data-test", "kcal"}],
                  [{"span", [], ["1337 kcal per serving"]}]
                }
              ] =

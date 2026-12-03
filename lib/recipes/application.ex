@@ -14,8 +14,6 @@ defmodule Recipes.Application do
       Recipes.Repo,
       # Start the PubSub system
       {Phoenix.PubSub, name: Recipes.PubSub},
-      # Start Finch
-      {Finch, name: Recipes.Finch},
       # Start the Endpoint (http/https)
       RecipesWeb.Endpoint
       # Start a worker by calling: Recipes.Worker.start_link(arg)

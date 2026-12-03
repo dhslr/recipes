@@ -25,25 +25,33 @@ defmodule RecipesWeb.RecipesLive do
 
     ~H"""
     <.main_content>
-      <div class="flex flex-col gap-4">
-        <.search_bar form_data={@form_data} />
-        <.tag_cloud tags={@tags} />
-        <div class="flex flex-wrap gap-5 justify-evenly">
+      <div class="flex flex-col gap-6">
+        <div class="rounded-xl border border-primary/25 bg-base-200/80 p-4 shadow-lg backdrop-blur-sm">
+          <.search_bar form_data={@form_data} />
+          <.tag_cloud tags={@tags} />
+        </div>
+        <div class="flex flex-wrap gap-6 justify-center sm:justify-evenly">
           <div
             :for={recipe <- @filtered_recipes}
             id={"recipe_#{recipe.id}"}
-            class="bg-slate-100 p-2 rounded-xl"
+            class="group rounded-xl border border-primary/25 bg-base-200 p-3 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_24px_rgba(255,107,26,0.25)]"
             data-test="recipe"
           >
             <.link
               navigate={~p"/recipes/#{recipe.id}"}
-              class="text-center break-words block w-[320px]"
+              class="text-center break-words block w-[300px] sm:w-[310px]"
             >
               <.main_photo photo={Recipe.first_photo(recipe)} />
-              <label class="text-center mt-1 p-1" for={"recipe_#{recipe.id}"}>
+              <label
+                class="block cursor-pointer text-center mt-2.5 px-1 font-semibold text-base text-base-content group-hover:text-primary transition-colors"
+                for={"recipe_#{recipe.id}"}
+              >
                 {recipe.title}
               </label>
-              <div class="text-sm text-slate-600" data-test="tags">
+              <div
+                class="mt-1 text-xs font-mono tracking-wide text-secondary/90 min-h-4"
+                data-test="tags"
+              >
                 {Enum.map(recipe.tags, & &1.name) |> Enum.join(", ")}
               </div>
             </.link>
@@ -57,8 +65,7 @@ defmodule RecipesWeb.RecipesLive do
           icon="hero-plus"
           type="button"
           label="New"
-          color="emerald"
-          class="min-w-32"
+          class="btn btn-primary min-w-32 font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50"
         />
       </:action>
       <:action position="right">
@@ -68,7 +75,7 @@ defmodule RecipesWeb.RecipesLive do
           type="button"
           color="emerald"
           label="Import"
-          class="min-w-32"
+          class="btn btn-secondary min-w-32 font-semibold shadow-lg shadow-secondary/25 hover:shadow-secondary/45"
         />
       </:action>
     </.main_content>
@@ -77,7 +84,7 @@ defmodule RecipesWeb.RecipesLive do
 
   defp tag_cloud(assigns) do
     ~H"""
-    <div class="flex gap-3 justify-center flex-wrap" data-test="tag-cloud">
+    <div class="mt-3 flex gap-2 justify-center flex-wrap" data-test="tag-cloud">
       <a :for={tag <- @tags} phx-click="click-tag" phx-value-tag-name={tag.name} href="#">
         <.tag name={tag.name} />
       </a>
@@ -87,12 +94,18 @@ defmodule RecipesWeb.RecipesLive do
 
   defp search_bar(assigns) do
     ~H"""
-    <div data-test="search-bar" class="flex gap-2 items-baseline content-center">
+    <div data-test="search-bar" class="flex gap-2 items-center">
       <.form for={@form_data} phx-change="change-query" id="search-form" class="flex-1">
         <.input type="text" field={@form_data[:query]} placeholder={gettext("Search")} />
       </.form>
-      <button type="button" phx-click="clear-search" data-test="clear-search-button">
-        <.icon name="hero-x-mark" />
+      <button
+        type="button"
+        phx-click="clear-search"
+        data-test="clear-search-button"
+        title="Clear search"
+        class="btn btn-ghost btn-square mb-2 border border-primary/30 text-base-content/80 hover:border-primary hover:bg-primary/15 hover:text-primary"
+      >
+        <.icon name="hero-x-mark" class="size-5" />
       </button>
     </div>
     """
@@ -100,13 +113,17 @@ defmodule RecipesWeb.RecipesLive do
 
   defp main_photo(assigns) do
     ~H"""
-    <div class="overflow-hidden w-[320px] h-[240px] mx-auto rounded-xl">
+    <div class="overflow-hidden w-full h-[220px] mx-auto rounded-lg border border-base-content/10 group-hover:border-primary/40 transition-colors">
       <img
         :if={assigns.photo}
         src={"/photos/#{Photo.filename(@photo)}"}
-        class="object-cover w-full h-full"
+        class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
       />
-      <img :if={!assigns.photo} src="/images/meal_placeholder.jpg" class="object-cover w-full h-full" />
+      <img
+        :if={!assigns.photo}
+        src="/images/meal_placeholder.jpg"
+        class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+      />
     </div>
     """
   end

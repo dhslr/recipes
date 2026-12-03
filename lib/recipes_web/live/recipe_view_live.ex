@@ -11,31 +11,33 @@ defmodule RecipesWeb.RecipeViewLive do
 
     ~H"""
     <.main_content>
-      <.header class="text-center my-3">
-        <h1>{@recipe.title}</h1>
-      </.header>
       <.back navigate={~p"/recipes"}>{gettext("Back")}</.back>
-      <.photos photos={@recipe.photos} class="my-3" />
-      <.sub_header text={gettext("Ingredients")} />
-      <.ingredients_list
-        adjust_factor={@adjusted_servings / max(1, @recipe.servings)}
-        ingredients={@recipe.ingredients}
-        class="my-3"
-      />
-      <div class="flex items-center justify-center mt-3">
-        <.servings servings={@adjusted_servings} />
-      </div>
-
-      <.description description={@recipe.description} class="my-3 container mx-auto" />
-      <.kcal :if={@recipe.kcal} kcal={@recipe.kcal} />
-      <.tags_list :if={@recipe.tags} tags={@recipe.tags} class="mt-4" />
-      <div class="flex justify-between items-start align-baseline">
-        <.label_button
-          icon="hero-pencil"
-          label={gettext("Edit")}
-          class="mt-16"
-          href={~p"/recipes/#{@recipe.id}/edit"}
+      <div class="rounded-xl border border-primary/25 bg-base-200/85 p-5 sm:p-8 shadow-xl space-y-6">
+        <.header class="text-center">
+          <h1>{@recipe.title}</h1>
+        </.header>
+        <.photos photos={@recipe.photos} class="my-3" />
+        <.sub_header text={gettext("Ingredients")} />
+        <.ingredients_list
+          adjust_factor={@adjusted_servings / max(1, @recipe.servings)}
+          ingredients={@recipe.ingredients}
+          class="my-3"
         />
+        <div class="flex items-center justify-center mt-3">
+          <.servings servings={@adjusted_servings} />
+        </div>
+
+        <.description description={@recipe.description} class="my-3 container mx-auto" />
+        <.kcal :if={@recipe.kcal} kcal={@recipe.kcal} />
+        <.tags_list :if={@recipe.tags} tags={@recipe.tags} class="mt-4" />
+        <div class="flex justify-end pt-4 border-t border-primary/20">
+          <.label_button
+            icon="hero-pencil"
+            label={gettext("Edit")}
+            class="btn btn-primary font-semibold shadow-md shadow-primary/25"
+            href={~p"/recipes/#{@recipe.id}/edit"}
+          />
+        </div>
       </div>
     </.main_content>
     """
@@ -124,9 +126,13 @@ defmodule RecipesWeb.RecipeViewLive do
   defp sub_header(assigns) do
     ~H"""
     <div class={["flex justify-evenly gap-6 items-center", @class]}>
-      <div class="border border-solid h-[1px] flex-1"></div>
-      <h3 class="text-center">{@text}</h3>
-      <div class="border border-solid h-[1px] flex-1"></div>
+      <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-primary/50 to-primary/20">
+      </div>
+      <h3 class="text-center font-mono text-sm font-bold uppercase tracking-widest text-primary">
+        {@text}
+      </h3>
+      <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-primary/50 to-primary/20">
+      </div>
     </div>
     """
   end
@@ -135,7 +141,7 @@ defmodule RecipesWeb.RecipeViewLive do
 
   defp servings(assigns) do
     ~H"""
-    <div class=" p-3 text-lg rounded-full">
+    <div class="px-5 py-2.5 text-lg rounded-2xl border border-primary/30 bg-base-300/75 shadow-inner">
       <div class="flex flex-wrap content-center text-center" data-test="servings">
         <button
           name="decrease-servings"
@@ -155,7 +161,9 @@ defmodule RecipesWeb.RecipeViewLive do
           <.icon name="hero-plus-circle" class="w-8 h-8" />
         </button>
       </div>
-      <div class="text-center">{gettext("Servings")}</div>
+      <div class="text-center text-xs font-mono uppercase tracking-wider text-base-content/75 mt-1">
+        {gettext("Servings")}
+      </div>
     </div>
     """
   end
@@ -164,7 +172,7 @@ defmodule RecipesWeb.RecipeViewLive do
 
   defp kcal(assigns) do
     ~H"""
-    <div class="text-gray-500" data-test="kcal">
+    <div class="text-secondary/90 font-mono text-sm" data-test="kcal">
       <span :if={@kcal}>{@kcal} kcal {gettext("per serving")}</span>
     </div>
     """
