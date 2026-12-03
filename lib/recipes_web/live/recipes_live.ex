@@ -6,23 +6,7 @@ defmodule RecipesWeb.RecipesLive do
   alias Recipes.Data.Photo
   alias Recipes.Data.Recipe
 
-  defp filtered_recipes(%{query: query, recipes: recipes}) do
-    if String.length(query) > 0 do
-      Data.list_recipes_by_tag_or_title(query)
-    else
-      recipes
-    end
-  end
-
   def render(assigns) do
-    assigns =
-      assigns
-      |> assign(:form_data, to_form(%{"query" => assigns.query}))
-      |> assign(
-        :filtered_recipes,
-        filtered_recipes(assigns)
-      )
-
     ~H"""
     <.main_content>
       <div class="flex flex-col gap-6">
@@ -30,10 +14,14 @@ defmodule RecipesWeb.RecipesLive do
           <.search_bar form_data={@form_data} />
           <.tag_cloud tags={@tags} />
         </div>
-        <div class="flex flex-wrap gap-6 justify-center sm:justify-evenly">
+        <div
+          id="recipes"
+          phx-update="stream"
+          class="flex flex-wrap gap-6 justify-center sm:justify-evenly"
+        >
           <div
-            :for={recipe <- @filtered_recipes}
-            id={"recipe_#{recipe.id}"}
+            :for={{id, recipe} <- @streams.recipes}
+            id={id}
             class="group rounded-xl border border-primary/25 bg-base-200 p-3 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_24px_rgba(255,107,26,0.25)]"
             data-test="recipe"
           >
@@ -44,7 +32,7 @@ defmodule RecipesWeb.RecipesLive do
               <.main_photo photo={Recipe.first_photo(recipe)} />
               <label
                 class="block cursor-pointer text-center mt-2.5 px-1 font-semibold text-base text-base-content group-hover:text-primary transition-colors"
-                for={"recipe_#{recipe.id}"}
+                for={id}
               >
                 {recipe.title}
               </label>
@@ -96,7 +84,12 @@ defmodule RecipesWeb.RecipesLive do
     ~H"""
     <div data-test="search-bar" class="flex gap-2 items-center">
       <.form for={@form_data} phx-change="change-query" id="search-form" class="flex-1">
-        <.input type="text" field={@form_data[:query]} placeholder={gettext("Search")} />
+        <.input
+          type="text"
+          field={@form_data[:query]}
+          placeholder={gettext("Search")}
+          phx-debounce="100"
+        />
       </.form>
       <button
         type="button"
@@ -131,23 +124,34 @@ defmodule RecipesWeb.RecipesLive do
   def mount(_params, _session, socket) do
     socket =
       socket
-      # {:ok, stream(socket, :tags, Data.list_tags())} TODO maybe stream recipes here?
-      |> assign(:recipes, Data.list_recipes())
-      |> assign(:query, "")
       |> assign(:tags, Data.list_tags() |> Enum.uniq_by(& &1.name))
+      |> apply_query("")
 
     {:ok, socket}
   end
 
   def handle_event("click-tag", %{"tag-name" => name}, socket) do
-    {:noreply, socket |> assign(:query, name)}
+    {:noreply, apply_query(socket, name)}
   end
 
   def handle_event("change-query", %{"query" => query}, socket) do
-    {:noreply, socket |> assign(:query, query)}
+    {:noreply, apply_query(socket, query)}
   end
 
   def handle_event("clear-search", _, socket) do
-    {:noreply, socket |> assign(:query, "")}
+    {:noreply, apply_query(socket, "")}
+  end
+
+  defp apply_query(socket, query) do
+    recipes =
+      if String.length(query) > 0 do
+        Data.list_recipes_by_tag_or_title(query)
+      else
+        Data.list_recipes()
+      end
+
+    socket
+    |> assign(:form_data, to_form(%{"query" => query}))
+    |> stream(:recipes, recipes, reset: true)
   end
 end

@@ -4,11 +4,6 @@ defmodule RecipesWeb.RecipeViewLive do
   alias Recipes.Data.Photo
 
   def render(assigns) do
-    assigns =
-      assign(assigns,
-        form_data: to_form(Data.change_recipe(assigns.recipe))
-      )
-
     ~H"""
     <.main_content>
       <.back navigate={~p"/recipes"}>{gettext("Back")}</.back>
