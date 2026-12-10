@@ -8,65 +8,67 @@ defmodule RecipesWeb.RecipesLive do
 
   def render(assigns) do
     ~H"""
-    <.main_content>
-      <div class="flex flex-col gap-6">
-        <div class="rounded-xl border border-primary/25 bg-base-200/80 p-4 shadow-lg backdrop-blur-sm">
-          <.search_bar form_data={@form_data} />
-          <.tag_cloud tags={@tags} />
-        </div>
-        <div
-          id="recipes"
-          phx-update="stream"
-          class="flex flex-wrap gap-6 justify-center sm:justify-evenly"
-        >
+    <Layouts.app flash={@flash} current_user={@current_user}>
+      <.main_content>
+        <div class="flex flex-col gap-6">
+          <div class="rounded-xl border border-primary/25 bg-base-200/80 p-4 shadow-lg backdrop-blur-sm">
+            <.search_bar form_data={@form_data} />
+            <.tag_cloud tags={@tags} />
+          </div>
           <div
-            :for={{id, recipe} <- @streams.recipes}
-            id={id}
-            class="group rounded-xl border border-primary/25 bg-base-200 p-3 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_24px_rgba(255,107,26,0.25)]"
-            data-test="recipe"
+            id="recipes"
+            phx-update="stream"
+            class="flex flex-wrap gap-6 justify-center sm:justify-evenly"
           >
-            <.link
-              navigate={~p"/recipes/#{recipe.id}"}
-              class="text-center break-words block w-[300px] sm:w-[310px]"
+            <div
+              :for={{id, recipe} <- @streams.recipes}
+              id={id}
+              class="group rounded-xl border border-primary/25 bg-base-200 p-3 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_24px_rgba(255,107,26,0.25)]"
+              data-test="recipe"
             >
-              <.main_photo photo={Recipe.first_photo(recipe)} />
-              <label
-                class="block cursor-pointer text-center mt-2.5 px-1 font-semibold text-base text-base-content group-hover:text-primary transition-colors"
-                for={id}
+              <.link
+                navigate={~p"/recipes/#{recipe.id}"}
+                class="text-center break-words block w-[300px] sm:w-[310px]"
               >
-                {recipe.title}
-              </label>
-              <div
-                class="mt-1 text-xs font-mono tracking-wide text-secondary/90 min-h-4"
-                data-test="tags"
-              >
-                {Enum.map(recipe.tags, & &1.name) |> Enum.join(", ")}
-              </div>
-            </.link>
+                <.main_photo photo={Recipe.first_photo(recipe)} />
+                <label
+                  class="block cursor-pointer text-center mt-2.5 px-1 font-semibold text-base text-base-content group-hover:text-primary transition-colors"
+                  for={id}
+                >
+                  {recipe.title}
+                </label>
+                <div
+                  class="mt-1 text-xs font-mono tracking-wide text-secondary/90 min-h-4"
+                  data-test="tags"
+                >
+                  {Enum.map(recipe.tags, & &1.name) |> Enum.join(", ")}
+                </div>
+              </.link>
+            </div>
           </div>
         </div>
-      </div>
 
-      <:action position="right">
-        <.label_button
-          href={~p(/recipes/new)}
-          icon="hero-plus"
-          type="button"
-          label="New"
-          class="btn btn-primary min-w-32 font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50"
-        />
-      </:action>
-      <:action position="right">
-        <.label_button
-          href={~p(/imports/new)}
-          icon="hero-cloud-arrow-down"
-          type="button"
-          color="emerald"
-          label="Import"
-          class="btn btn-secondary min-w-32 font-semibold shadow-lg shadow-secondary/25 hover:shadow-secondary/45"
-        />
-      </:action>
-    </.main_content>
+        <:action position="right">
+          <.label_button
+            href={~p(/recipes/new)}
+            icon="hero-plus"
+            type="button"
+            label="New"
+            class="btn btn-primary min-w-32 font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50"
+          />
+        </:action>
+        <:action position="right">
+          <.label_button
+            href={~p(/imports/new)}
+            icon="hero-cloud-arrow-down"
+            type="button"
+            color="emerald"
+            label="Import"
+            class="btn btn-secondary min-w-32 font-semibold shadow-lg shadow-secondary/25 hover:shadow-secondary/45"
+          />
+        </:action>
+      </.main_content>
+    </Layouts.app>
     """
   end
 

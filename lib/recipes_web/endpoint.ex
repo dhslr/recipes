@@ -25,7 +25,7 @@ defmodule RecipesWeb.Endpoint do
   plug Plug.Static,
     at: "/",
     from: :recipes,
-    gzip: false,
+    gzip: not code_reloading?,
     only: RecipesWeb.static_paths()
 
   # Code reloading can be explicitly enabled under the

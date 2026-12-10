@@ -5,22 +5,28 @@ defmodule RecipesWeb.UserConfirmationLive do
 
   def render(%{live_action: :edit} = assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
-      <.header class="text-center">Confirm Account</.header>
+    <Layouts.app flash={@flash} current_user={@current_user}>
+      <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
+        <.header class="text-center">Confirm Account</.header>
 
-      <.form for={@form} id="confirmation_form" phx-submit="confirm_account" class="mt-4">
-        <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
-        <.button phx-disable-with="Confirming..." class="btn btn-primary w-full font-semibold">
-          Confirm my account
-        </.button>
-      </.form>
+        <.form for={@form} id="confirmation_form" phx-submit="confirm_account" class="mt-4">
+          <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
+          <.button phx-disable-with="Confirming..." class="btn btn-primary w-full font-semibold">
+            Confirm my account
+          </.button>
+        </.form>
 
-      <p class="text-center text-sm mt-4 text-base-content/70">
-        <.link href={~p"/users/register"} class="font-semibold text-primary hover:underline">Register</.link>
-        |
-        <.link href={~p"/users/log_in"} class="font-semibold text-primary hover:underline">Log in</.link>
-      </p>
-    </div>
+        <p class="text-center text-sm mt-4 text-base-content/70">
+          <.link href={~p"/users/register"} class="font-semibold text-primary hover:underline">
+            Register
+          </.link>
+          |
+          <.link href={~p"/users/log_in"} class="font-semibold text-primary hover:underline">
+            Log in
+          </.link>
+        </p>
+      </div>
+    </Layouts.app>
     """
   end
 

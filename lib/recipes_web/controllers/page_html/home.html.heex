@@ -1,31 +1,32 @@
-<Layouts.flash_group flash={@flash} />
-<main class="mx-auto flex max-w-xl flex-col items-center px-4 py-16 text-center">
-  <div class="w-full rounded-2xl border border-primary/30 bg-base-200/85 p-8 sm:p-10 shadow-[0_0_40px_rgba(255,107,26,0.12)] backdrop-blur-sm">
-    <span class="inline-flex items-center rounded-full border border-primary/40 bg-primary/15 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
-      v{Application.spec(:recipes, :vsn)} // Cyber Kitchen
-    </span>
-    <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-base-content">
-      Recipes
-    </h1>
-    <div class="mt-6 flex justify-center">
-      <.link navigate={~p"/recipes"} class="group">
-        <img
-          src="/images/ramen.png"
-          alt="Ramen"
-          class="w-48 rounded-2xl border-2 border-primary/50 shadow-[0_0_30px_rgba(255,107,26,0.3)] transition-all duration-300 group-hover:scale-105 group-hover:border-primary group-hover:shadow-[0_0_40px_rgba(255,107,26,0.5)]"
-        />
-      </.link>
-    </div>
-    <p class="mt-6 text-base leading-7 text-base-content/75">
-      Browse delicious recipes!
-    </p>
-    <div class="mt-6">
-      <.link
-        navigate={~p"/recipes"}
-        class="btn btn-primary px-8 font-semibold tracking-wide shadow-lg shadow-primary/25 hover:shadow-primary/45"
-      >
-        Open Cookbook <span aria-hidden="true">&rarr;</span>
-      </.link>
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <div class="mx-auto flex max-w-xl flex-col items-center px-4 py-8 text-center">
+    <div class="w-full rounded-2xl border border-primary/30 bg-base-200/85 p-8 sm:p-10 shadow-[0_0_40px_rgba(255,107,26,0.12)] backdrop-blur-sm">
+      <span class="inline-flex items-center rounded-full border border-primary/40 bg-primary/15 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+        v{Application.spec(:recipes, :vsn)} // Cyber Kitchen
+      </span>
+      <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-base-content">
+        Recipes
+      </h1>
+      <div class="mt-6 flex justify-center">
+        <.link navigate={~p"/recipes"} class="group">
+          <img
+            src="/images/ramen.png"
+            alt="Ramen"
+            class="w-48 rounded-2xl border-2 border-primary/50 shadow-[0_0_30px_rgba(255,107,26,0.3)] transition-all duration-300 group-hover:scale-105 group-hover:border-primary group-hover:shadow-[0_0_40px_rgba(255,107,26,0.5)]"
+          />
+        </.link>
+      </div>
+      <p class="mt-6 text-base leading-7 text-base-content/75">
+        Browse delicious recipes!
+      </p>
+      <div class="mt-6">
+        <.link
+          navigate={~p"/recipes"}
+          class="btn btn-primary px-8 font-semibold tracking-wide shadow-lg shadow-primary/25 hover:shadow-primary/45"
+        >
+          Open Cookbook <span aria-hidden="true">&rarr;</span>
+        </.link>
+      </div>
     </div>
   </div>
-</main>
+</Layouts.app>

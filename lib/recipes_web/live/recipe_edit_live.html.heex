@@ -1,145 +1,150 @@
-<div class="container mx-auto max-w-4xl">
-  <.back navigate={@back_link}>{gettext("Back")}</.back>
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <div class="container mx-auto max-w-4xl">
+    <.back navigate={@back_link}>{gettext("Back")}</.back>
 
-  <.header class="text-center mb-4">
-    <h1>{@recipe.title || @page_title}</h1>
-  </.header>
+    <.header class="text-center mb-4">
+      <h1>{@recipe.title || @page_title}</h1>
+    </.header>
 
-  <.form
-    for={@form_data}
-    id="recipe_form"
-    phx-change="validate_recipe"
-    phx-submit="save_recipe"
-    class="space-y-4"
-  >
-    <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg space-y-4">
-      <.input field={@form_data[:title]} label={gettext("Title")} required />
-      <.markdown_textarea
-        field={@form_data[:description]}
-        label={gettext("Description")}
-        rows="15"
-        id="recipe_description"
-      />
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <.input type="number" field={@form_data[:servings]} label={gettext("Servings")} />
-        <.input type="number" field={@form_data[:kcal]} label={gettext("Calories per serving")} />
+    <.form
+      for={@form_data}
+      id="recipe_form"
+      phx-change="validate_recipe"
+      phx-submit="save_recipe"
+      class="space-y-4"
+    >
+      <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg space-y-4">
+        <.input field={@form_data[:title]} label={gettext("Title")} required />
+        <.markdown_textarea
+          field={@form_data[:description]}
+          label={gettext("Description")}
+          rows="15"
+          id="recipe_description"
+        />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <.input type="number" field={@form_data[:servings]} label={gettext("Servings")} />
+          <.input type="number" field={@form_data[:kcal]} label={gettext("Calories per serving")} />
+        </div>
       </div>
-    </div>
 
-    <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg overflow-hidden">
-      <.label for="tags">{gettext("Tags")}</.label>
-      <div data-test="tags" class="mt-2">
-        <div class="flex flex-wrap gap-3 items-center">
-          <.inputs_for :let={tag} field={@form_data[:tags]}>
-            <input type="hidden" name="recipe[tags_order][]" value={tag.index} />
-            <div class="flex items-center gap-2 rounded-lg border border-primary/20 bg-base-300/60 px-2.5 py-1.5">
-              <.input type="text" field={tag[:name]} placeholder={gettext("Name")} />
-              <label class="cursor-pointer mb-2">
+      <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg overflow-hidden">
+        <.label for="tags">{gettext("Tags")}</.label>
+        <div data-test="tags" class="mt-2">
+          <div class="flex flex-wrap gap-3 items-center">
+            <.inputs_for :let={tag} field={@form_data[:tags]}>
+              <input type="hidden" name="recipe[tags_order][]" value={tag.index} />
+              <div class="flex items-center gap-2 rounded-lg border border-primary/20 bg-base-300/60 px-2.5 py-1.5">
+                <.input type="text" field={tag[:name]} placeholder={gettext("Name")} />
+                <label class="cursor-pointer mb-2">
+                  <input
+                    type="checkbox"
+                    name="recipe[tags_drop][]"
+                    value={tag.index}
+                    class="hidden"
+                  />
+                  <.trash_icon class="items-center" />
+                </label>
+              </div>
+            </.inputs_for>
+          </div>
+          <label class="float-right cursor-pointer mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors">
+            <input type="checkbox" name="recipe[tags_order][]" class="hidden" />
+            <.icon name="hero-plus-circle" class="size-5" /> {gettext("add")}
+          </label>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg">
+        <.label for="photos">{gettext("Photos")}</.label>
+        <div
+          id="photos"
+          data-test="photos"
+          class="mt-2 flex flex-wrap gap-4 items-center"
+          phx-hook="Sortable"
+        >
+          <.inputs_for :let={photo} field={@form_data[:photos]}>
+            <div
+              class="min-w-[200px] max-h-[320px] max-w-[320px] relative drag-item rounded-lg overflow-hidden border border-primary/30 shadow-md"
+              data-handle
+            >
+              <input type="hidden" name="recipe[photos_order][]" value={photo.index} />
+              <img
+                src={"/photos/#{Photo.filename(photo.data)}"}
+                class="object-cover w-full h-full"
+              />
+              <label class="absolute bottom-2 right-2 rounded-full bg-base-100/85 p-1.5 border border-error/40 shadow cursor-pointer">
                 <input
+                  name="recipe[photos_drop][]"
                   type="checkbox"
-                  name="recipe[tags_drop][]"
-                  value={tag.index}
+                  value={photo.index}
                   class="hidden"
                 />
-                <.trash_icon class="items-center" />
+                <.trash_icon />
               </label>
             </div>
           </.inputs_for>
+          <.photo_upload uploads={@uploads} />
         </div>
-        <label class="float-right cursor-pointer mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors">
-          <input type="checkbox" name="recipe[tags_order][]" class="hidden" />
-          <.icon name="hero-plus-circle" class="size-5" /> {gettext("add")}
-        </label>
       </div>
-    </div>
 
-    <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg">
-      <.label for="photos">{gettext("Photos")}</.label>
-      <div
-        id="photos"
-        data-test="photos"
-        class="mt-2 flex flex-wrap gap-4 items-center"
-        phx-hook="Sortable"
-      >
-        <.inputs_for :let={photo} field={@form_data[:photos]}>
-          <div
-            class="min-w-[200px] max-h-[320px] max-w-[320px] relative drag-item rounded-lg overflow-hidden border border-primary/30 shadow-md"
-            data-handle
-          >
-            <input type="hidden" name="recipe[photos_order][]" value={photo.index} />
-            <img src={"/photos/#{Photo.filename(photo.data)}"} class="object-cover w-full h-full" />
-            <label class="absolute bottom-2 right-2 rounded-full bg-base-100/85 p-1.5 border border-error/40 shadow cursor-pointer">
-              <input
-                name="recipe[photos_drop][]"
-                type="checkbox"
-                value={photo.index}
-                class="hidden"
+      <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg overflow-hidden">
+        <div id="ingredients" data-test="ingredients" class="ml-3" phx-hook="Sortable">
+          <.label for="ingredients">{gettext("Ingredients")}</.label>
+          <.inputs_for :let={ingredient} field={@form_data[:ingredients]}>
+            <div class="flex drag-item items-center mb-2 gap-3 even:bg-base-300/65 odd:bg-base-100/75 border border-primary/15 p-3 rounded-lg">
+              <input type="hidden" name="recipe[ingredients_order][]" value={ingredient.index} />
+              <.icon
+                name="hero-bars-3"
+                class="size-6 shrink-0 text-primary/75 cursor-grab"
+                data-handle
               />
-              <.trash_icon />
-            </label>
-          </div>
-        </.inputs_for>
-        <.photo_upload uploads={@uploads} />
-      </div>
-    </div>
-
-    <div class="rounded-xl border border-primary/25 bg-base-200/90 p-5 shadow-lg overflow-hidden">
-      <div id="ingredients" data-test="ingredients" class="ml-3" phx-hook="Sortable">
-        <.label for="ingredients">{gettext("Ingredients")}</.label>
-        <.inputs_for :let={ingredient} field={@form_data[:ingredients]}>
-          <div class="flex drag-item items-center mb-2 gap-3 even:bg-base-300/65 odd:bg-base-100/75 border border-primary/15 p-3 rounded-lg">
-            <input type="hidden" name="recipe[ingredients_order][]" value={ingredient.index} />
-            <.icon
-              name="hero-bars-3"
-              class="size-6 shrink-0 text-primary/75 cursor-grab"
-              data-handle
-            />
-            <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <.input
-                type="text"
-                field={ingredient[:name]}
-                placeholder={gettext("What")}
-                list="ingredient_names"
-              />
-              <.input
-                type="text"
-                field={ingredient[:quantity]}
-                placeholder={gettext("Quantity (opt.)")}
-              />
-              <.input
-                type="text"
-                field={ingredient[:description]}
-                placeholder={gettext("Description/Unit (opt.)")}
-                list="ingredient_descriptions"
-              />
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <.input
+                  type="text"
+                  field={ingredient[:name]}
+                  placeholder={gettext("What")}
+                  list="ingredient_names"
+                />
+                <.input
+                  type="text"
+                  field={ingredient[:quantity]}
+                  placeholder={gettext("Quantity (opt.)")}
+                />
+                <.input
+                  type="text"
+                  field={ingredient[:description]}
+                  placeholder={gettext("Description/Unit (opt.)")}
+                  list="ingredient_descriptions"
+                />
+              </div>
+              <label class="flex items-center cursor-pointer mb-2">
+                <input
+                  type="checkbox"
+                  name="recipe[ingredients_drop][]"
+                  value={ingredient.index}
+                  class="hidden"
+                />
+                <.trash_icon class="size-6" />
+              </label>
             </div>
-            <label class="flex items-center cursor-pointer mb-2">
-              <input
-                type="checkbox"
-                name="recipe[ingredients_drop][]"
-                value={ingredient.index}
-                class="hidden"
-              />
-              <.trash_icon class="size-6" />
-            </label>
-          </div>
-        </.inputs_for>
-        <label class="float-right cursor-pointer my-2">
-          <input type="checkbox" name="recipe[ingredients_order][]" class="hidden" />
-          <.icon name="hero-plus-circle" /> {gettext("add")}
-        </label>
+          </.inputs_for>
+          <label class="float-right cursor-pointer my-2">
+            <input type="checkbox" name="recipe[ingredients_order][]" class="hidden" />
+            <.icon name="hero-plus-circle" /> {gettext("add")}
+          </label>
+        </div>
       </div>
-    </div>
-    <.datalist id="ingredient_names" options={@ingredient_names} />
-    <.datalist id="ingredient_descriptions" options={@ingredient_descriptions} />
+      <.datalist id="ingredient_names" options={@ingredient_names} />
+      <.datalist id="ingredient_descriptions" options={@ingredient_descriptions} />
 
-    <div class="flex justify-end pt-2">
-      <.button
-        phx-disable-with="Saving..."
-        class="btn btn-primary px-8 font-semibold shadow-lg shadow-primary/25"
-      >
-        {gettext("Save")}
-      </.button>
-    </div>
-  </.form>
-</div>
+      <div class="flex justify-end pt-2">
+        <.button
+          phx-disable-with="Saving..."
+          class="btn btn-primary px-8 font-semibold shadow-lg shadow-primary/25"
+        >
+          {gettext("Save")}
+        </.button>
+      </div>
+    </.form>
+  </div>
+</Layouts.app>

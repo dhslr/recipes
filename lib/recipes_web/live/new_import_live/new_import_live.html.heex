@@ -1,35 +1,37 @@
-<.main_content>
-  <.back navigate={~p"/recipes"}>{gettext("Back to recipes")}</.back>
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <.main_content>
+    <.back navigate={~p"/recipes"}>{gettext("Back to recipes")}</.back>
 
-  <div class="mx-auto max-w-xl rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl">
-    <.header>
-      Import recipe from an external source
-      <:subtitle>Paste a recipe URL to extract ingredients and instructions.</:subtitle>
-    </.header>
-    <div class="mt-4">
-      <.form
-        for={@form}
-        id="import-form"
-        phx-change="validate"
-        phx-submit="save"
-        class="space-y-4"
-      >
-        <.input field={@form[:url]} type="text" placeholder={gettext("URL of recipe")} />
-        <.button
-          color="emerald"
-          phx-disable-with="Saving..."
-          class="btn btn-primary w-full sm:w-auto font-semibold"
+    <div class="mx-auto max-w-xl rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl">
+      <.header>
+        Import recipe from an external source
+        <:subtitle>Paste a recipe URL to extract ingredients and instructions.</:subtitle>
+      </.header>
+      <div class="mt-4">
+        <.form
+          for={@form}
+          id="import-form"
+          phx-change="validate"
+          phx-submit="save"
+          class="space-y-4"
         >
-          Import
-        </.button>
-      </.form>
-    </div>
+          <.input field={@form[:url]} type="text" placeholder={gettext("URL of recipe")} />
+          <.button
+            color="emerald"
+            phx-disable-with="Saving..."
+            class="btn btn-primary w-full sm:w-auto font-semibold"
+          >
+            Import
+          </.button>
+        </.form>
+      </div>
 
-    <p :if={@error} class="alert alert-danger">
-      {gettext("Error when importing the recipe: ")}
-      <emph>
-        {@error}
-      </emph>
-    </p>
-  </div>
-</.main_content>
+      <p :if={@error} class="alert alert-danger">
+        {gettext("Error when importing the recipe: ")}
+        <emph>
+          {@error}
+        </emph>
+      </p>
+    </div>
+  </.main_content>
+</Layouts.app>

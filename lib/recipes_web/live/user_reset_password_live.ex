@@ -5,38 +5,44 @@ defmodule RecipesWeb.UserResetPasswordLive do
 
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
-      <.header class="text-center">Reset Password</.header>
+    <Layouts.app flash={@flash} current_user={@current_user}>
+      <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
+        <.header class="text-center">Reset Password</.header>
 
-      <.form
-        for={@form}
-        id="reset_password_form"
-        phx-submit="reset_password"
-        phx-change="validate"
-        class="space-y-3 mt-2"
-      >
-        <.error :if={@form.errors != []}>
-          Oops, something went wrong! Please check the errors below.
-        </.error>
+        <.form
+          for={@form}
+          id="reset_password_form"
+          phx-submit="reset_password"
+          phx-change="validate"
+          class="space-y-3 mt-2"
+        >
+          <.error :if={@form.errors != []}>
+            Oops, something went wrong! Please check the errors below.
+          </.error>
 
-        <.input field={@form[:password]} type="password" label="New password" required />
-        <.input
-          field={@form[:password_confirmation]}
-          type="password"
-          label="Confirm new password"
-          required
-        />
-        <.button phx-disable-with="Resetting..." class="btn btn-primary w-full font-semibold">
-          Reset Password
-        </.button>
-      </.form>
+          <.input field={@form[:password]} type="password" label="New password" required />
+          <.input
+            field={@form[:password_confirmation]}
+            type="password"
+            label="Confirm new password"
+            required
+          />
+          <.button phx-disable-with="Resetting..." class="btn btn-primary w-full font-semibold">
+            Reset Password
+          </.button>
+        </.form>
 
-      <p class="text-center text-sm mt-4 text-base-content/70">
-        <.link href={~p"/users/register"} class="font-semibold text-primary hover:underline">Register</.link>
-        |
-        <.link href={~p"/users/log_in"} class="font-semibold text-primary hover:underline">Log in</.link>
-      </p>
-    </div>
+        <p class="text-center text-sm mt-4 text-base-content/70">
+          <.link href={~p"/users/register"} class="font-semibold text-primary hover:underline">
+            Register
+          </.link>
+          |
+          <.link href={~p"/users/log_in"} class="font-semibold text-primary hover:underline">
+            Log in
+          </.link>
+        </p>
+      </div>
+    </Layouts.app>
     """
   end
 

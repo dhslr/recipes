@@ -6,43 +6,45 @@ defmodule RecipesWeb.UserRegistrationLive do
 
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
-      <.header class="text-center">
-        Register for an account
-        <:subtitle>
-          Already registered?
-          <.link
-            navigate={~p"/users/log_in"}
-            class="font-semibold text-primary hover:text-secondary hover:underline"
-          >
-            Log in
-          </.link>
-          to your account now.
-        </:subtitle>
-      </.header>
+    <Layouts.app flash={@flash} current_user={@current_user}>
+      <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
+        <.header class="text-center">
+          Register for an account
+          <:subtitle>
+            Already registered?
+            <.link
+              navigate={~p"/users/log_in"}
+              class="font-semibold text-primary hover:text-secondary hover:underline"
+            >
+              Log in
+            </.link>
+            to your account now.
+          </:subtitle>
+        </.header>
 
-      <.form
-        for={@form}
-        id="registration_form"
-        phx-submit="save"
-        phx-change="validate"
-        phx-trigger-action={@trigger_submit}
-        action={~p"/users/log_in?_action=registered"}
-        method="post"
-        class="space-y-3 mt-2"
-      >
-        <.error :if={@check_errors}>
-          Oops, something went wrong! Please check the errors below.
-        </.error>
+        <.form
+          for={@form}
+          id="registration_form"
+          phx-submit="save"
+          phx-change="validate"
+          phx-trigger-action={@trigger_submit}
+          action={~p"/users/log_in?_action=registered"}
+          method="post"
+          class="space-y-3 mt-2"
+        >
+          <.error :if={@check_errors}>
+            Oops, something went wrong! Please check the errors below.
+          </.error>
 
-        <.input field={@form[:email]} type="email" label="Email" required />
-        <.input field={@form[:password]} type="password" label="Password" required />
+          <.input field={@form[:email]} type="email" label="Email" required />
+          <.input field={@form[:password]} type="password" label="Password" required />
 
-        <.button phx-disable-with="Creating account..." class="btn btn-primary w-full font-semibold">
-          Create an account
-        </.button>
-      </.form>
-    </div>
+          <.button phx-disable-with="Creating account..." class="btn btn-primary w-full font-semibold">
+            Create an account
+          </.button>
+        </.form>
+      </div>
+    </Layouts.app>
     """
   end
 

@@ -5,30 +5,36 @@ defmodule RecipesWeb.UserConfirmationInstructionsLive do
 
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
-      <.header class="text-center">
-        No confirmation instructions received?
-        <:subtitle>We'll send a new confirmation link to your inbox</:subtitle>
-      </.header>
+    <Layouts.app flash={@flash} current_user={@current_user}>
+      <div class="mx-auto max-w-sm rounded-xl border border-primary/25 bg-base-200/90 p-6 sm:p-8 shadow-xl mt-6">
+        <.header class="text-center">
+          No confirmation instructions received?
+          <:subtitle>We'll send a new confirmation link to your inbox</:subtitle>
+        </.header>
 
-      <.form
-        for={@form}
-        id="resend_confirmation_form"
-        phx-submit="send_instructions"
-        class="space-y-3 mt-2"
-      >
-        <.input field={@form[:email]} type="email" placeholder="Email" required />
-        <.button phx-disable-with="Sending..." class="btn btn-primary w-full font-semibold">
-          Resend confirmation instructions
-        </.button>
-      </.form>
+        <.form
+          for={@form}
+          id="resend_confirmation_form"
+          phx-submit="send_instructions"
+          class="space-y-3 mt-2"
+        >
+          <.input field={@form[:email]} type="email" placeholder="Email" required />
+          <.button phx-disable-with="Sending..." class="btn btn-primary w-full font-semibold">
+            Resend confirmation instructions
+          </.button>
+        </.form>
 
-      <p class="text-center text-sm mt-4 text-base-content/70">
-        <.link href={~p"/users/register"} class="font-semibold text-primary hover:underline">Register</.link>
-        |
-        <.link href={~p"/users/log_in"} class="font-semibold text-primary hover:underline">Log in</.link>
-      </p>
-    </div>
+        <p class="text-center text-sm mt-4 text-base-content/70">
+          <.link href={~p"/users/register"} class="font-semibold text-primary hover:underline">
+            Register
+          </.link>
+          |
+          <.link href={~p"/users/log_in"} class="font-semibold text-primary hover:underline">
+            Log in
+          </.link>
+        </p>
+      </div>
+    </Layouts.app>
     """
   end
 

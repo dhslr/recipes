@@ -5,36 +5,38 @@ defmodule RecipesWeb.RecipeViewLive do
 
   def render(assigns) do
     ~H"""
-    <.main_content>
-      <.back navigate={~p"/recipes"}>{gettext("Back")}</.back>
-      <div class="rounded-xl border border-primary/25 bg-base-200/85 p-5 sm:p-8 shadow-xl space-y-6">
-        <.header class="text-center">
-          <h1>{@recipe.title}</h1>
-        </.header>
-        <.photos photos={@recipe.photos} class="my-3" />
-        <.sub_header text={gettext("Ingredients")} />
-        <.ingredients_list
-          adjust_factor={@adjusted_servings / max(1, @recipe.servings)}
-          ingredients={@recipe.ingredients}
-          class="my-3"
-        />
-        <div class="flex items-center justify-center mt-3">
-          <.servings servings={@adjusted_servings} />
-        </div>
-
-        <.description description={@recipe.description} class="my-3 container mx-auto" />
-        <.kcal :if={@recipe.kcal} kcal={@recipe.kcal} />
-        <.tags_list :if={@recipe.tags} tags={@recipe.tags} class="mt-4" />
-        <div class="flex justify-end pt-4 border-t border-primary/20">
-          <.label_button
-            icon="hero-pencil"
-            label={gettext("Edit")}
-            class="btn btn-primary font-semibold shadow-md shadow-primary/25"
-            href={~p"/recipes/#{@recipe.id}/edit"}
+    <Layouts.app flash={@flash} current_user={@current_user}>
+      <.main_content>
+        <.back navigate={~p"/recipes"}>{gettext("Back")}</.back>
+        <div class="rounded-xl border border-primary/25 bg-base-200/85 p-5 sm:p-8 shadow-xl space-y-6">
+          <.header class="text-center">
+            <h1>{@recipe.title}</h1>
+          </.header>
+          <.photos photos={@recipe.photos} class="my-3" />
+          <.sub_header text={gettext("Ingredients")} />
+          <.ingredients_list
+            adjust_factor={@adjusted_servings / max(1, @recipe.servings)}
+            ingredients={@recipe.ingredients}
+            class="my-3"
           />
+          <div class="flex items-center justify-center mt-3">
+            <.servings servings={@adjusted_servings} />
+          </div>
+
+          <.description description={@recipe.description} class="my-3 container mx-auto" />
+          <.kcal :if={@recipe.kcal} kcal={@recipe.kcal} />
+          <.tags_list :if={@recipe.tags} tags={@recipe.tags} class="mt-4" />
+          <div class="flex justify-end pt-4 border-t border-primary/20">
+            <.label_button
+              icon="hero-pencil"
+              label={gettext("Edit")}
+              class="btn btn-primary font-semibold shadow-md shadow-primary/25"
+              href={~p"/recipes/#{@recipe.id}/edit"}
+            />
+          </div>
         </div>
-      </div>
-    </.main_content>
+      </.main_content>
+    </Layouts.app>
     """
   end
 

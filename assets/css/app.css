@@ -2,6 +2,7 @@
    https://tailwindcss.com/docs/configuration */
 
 @import "tailwindcss" source(none);
+@import "../vendor/tiny-mde.min.css";
 @source "../css";
 @source "../js";
 @source "../../lib/recipes_web";
