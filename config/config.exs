@@ -40,6 +40,10 @@ config :esbuild,
     env: %{"NODE_PATH" => Path.expand("../deps", __DIR__)}
   ]
 
+if (esbuild_path = System.get_env("ESBUILD_PATH")) not in [nil, ""] do
+  config :esbuild, path: esbuild_path, version_check: false
+end
+
 # Configure tailwind (the version is required)
 config :tailwind,
   version: "4.1.6",
@@ -50,6 +54,14 @@ config :tailwind,
     ),
     cd: Path.expand("../assets", __DIR__)
   ]
+
+if (tailwind_path = System.get_env("TAILWIND_PATH")) not in [nil, ""] do
+  config :tailwind, path: tailwind_path, version_check: false
+end
+
+if System.get_env("LAZY_HTML_FORCE_BUILD") in ["1", "true"] do
+  config :elixir_make, :force_build, lazy_html: true
+end
 
 # Configures Elixir's Logger
 config :logger, :default_formatter,

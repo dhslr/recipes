@@ -10,8 +10,8 @@ config :bcrypt_elixir, :log_rounds, 1
 # Run `mix help test` for more information.
 config :recipes, Recipes.Repo,
   username: "recipes",
-  password: "recipes",
-  hostname: System.get_env("POSTGRES_HOST") || "postgresql",
+  password: "give_me_them_data!",
+  hostname: System.get_env("POSTGRES_HOST") || "postgres.lan",
   database: "recipes_test#{System.get_env("MIX_TEST_PARTITION")}",
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: 20

@@ -24,5 +24,18 @@ defmodule Recipes.Data.PhotoTest do
 
       assert filename == nil
     end
+
+    test "photos_dir/0 reads configured :photos_dir at runtime" do
+      original_dir = Application.fetch_env!(:recipes, :photos_dir)
+
+      on_exit(fn ->
+        Application.put_env(:recipes, :photos_dir, original_dir)
+      end)
+
+      assert Photo.photos_dir() == original_dir
+
+      Application.put_env(:recipes, :photos_dir, "/tmp/custom_photos_dir")
+      assert Photo.photos_dir() == "/tmp/custom_photos_dir"
+    end
   end
 end

@@ -28,6 +28,11 @@ defmodule RecipesWeb.Endpoint do
     gzip: not code_reloading?,
     only: RecipesWeb.static_paths()
 
+  plug Plug.Static,
+    at: "/photos",
+    from: {Recipes.Data.Photo, :photos_dir, []},
+    gzip: false
+
   # Code reloading can be explicitly enabled under the
   # :code_reloader configuration of your endpoint.
   if code_reloading? do

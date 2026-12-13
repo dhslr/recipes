@@ -227,6 +227,35 @@ defmodule DataTest do
       assert Data.get_photo!(photo.id) != nil
     end
 
+    test "create photo creates configured photos_dir when missing" do
+      original_dir = Application.fetch_env!(:recipes, :photos_dir)
+
+      custom_dir =
+        Path.join(
+          System.tmp_dir!(),
+          "recipes_photos_test_#{System.unique_integer([:positive])}/nested"
+        )
+
+      Application.put_env(:recipes, :photos_dir, custom_dir)
+
+      on_exit(fn ->
+        Application.put_env(:recipes, :photos_dir, original_dir)
+        File.rm_rf!(Path.dirname(custom_dir))
+      end)
+
+      recipe = recipe_fixture()
+      path = Path.join(Application.app_dir(:recipes), "/priv/static/images/meal_placeholder.jpg")
+
+      assert {:ok, photo} =
+               Data.create_photo(%{
+                 photo_file_path: path,
+                 recipe_id: recipe.id,
+                 position: 0
+               })
+
+      assert File.exists?(Path.join(custom_dir, Photo.filename(photo)))
+    end
+
     test "create photo from uploaded file but file does not exist" do
       recipe = recipe_fixture()
       path = Path.join(Application.app_dir(:recipes), "/does_not_exist/nono.jpg")

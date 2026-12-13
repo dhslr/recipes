@@ -20,6 +20,15 @@ if System.get_env("PHX_SERVER") do
   config :recipes, RecipesWeb.Endpoint, server: true
 end
 
+photos_dir =
+  case System.get_env("PHOTOS_DIR") do
+    nil -> Path.join(:code.priv_dir(:recipes), "static/photos")
+    "" -> Path.join(:code.priv_dir(:recipes), "static/photos")
+    dir -> dir
+  end
+
+config :recipes, photos_dir: photos_dir
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||
@@ -30,11 +39,21 @@ if config_env() == :prod do
 
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
-  config :recipes, Recipes.Repo,
-    # ssl: true,
-    url: database_url,
-    pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
-    socket_options: maybe_ipv6
+  socket_dir_opts =
+    case System.get_env("DATABASE_SOCKET_DIR") do
+      nil -> []
+      "" -> []
+      socket_dir -> [socket_dir: socket_dir]
+    end
+
+  config :recipes,
+         Recipes.Repo,
+         [
+           # ssl: true,
+           url: database_url,
+           pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
+           socket_options: maybe_ipv6
+         ] ++ socket_dir_opts
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you

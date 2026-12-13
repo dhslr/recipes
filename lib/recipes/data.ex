@@ -216,10 +216,10 @@ defmodule Recipes.Data do
   def create_photo(%{photo_file_path: path, recipe_id: recipe_id}) do
     {:ok, %Photo{} = photo} = create_photo_entry(%{recipe_id: recipe_id})
 
-    case File.copy(path, filepath(photo)) do
-      {:ok, _file} ->
-        {:ok, photo}
-
+    with :ok <- File.mkdir_p(Photo.photos_dir()),
+         {:ok, _file} <- File.copy(path, filepath(photo)) do
+      {:ok, photo}
+    else
       {:error, error} = err ->
         Logger.error(
           "Failed to create photo entry for uploaded photo at #{path} and recipe #{recipe_id}: #{error}"

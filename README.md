@@ -19,5 +19,13 @@ docker-compose up -d
 ```
 For more information check the phoenix [deployment guides](https://hexdocs.pm/phoenix/deployment.html).
 
+## NixOS / Release Runtime Configuration
+You can build the release package with `nix build` (exports `packages.<system>.default`).
+
+Runtime environment variables:
+  * `DATABASE_URL` - PostgreSQL connection URL. For Unix domain sockets, keep a non-empty host (omitting `localhost` raises `Ecto.InvalidURLError`), e.g. `ecto://recipes@localhost/recipes?socket_dir=/run/postgresql`, or set `DATABASE_SOCKET_DIR=/run/postgresql` alongside `ecto://recipes@localhost/recipes`.
+  * `PHOTOS_DIR` - Directory where uploaded recipe photos are stored and served at `/photos` (defaults to `priv/static/photos`).
+  * `RELEASE_DISTRIBUTION` - Set to `none` for single-node deployments without Erlang distribution (a cookie will be generated automatically if `RELEASE_COOKIE` is unset).
+
 ## Backup
 There are backup and restore scripts inside the [scripts](./scripts) directory that also use the environment variables defined in the `.env` file.

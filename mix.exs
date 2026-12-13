@@ -74,6 +74,7 @@ defmodule Recipes.MixProject do
       {:jason, "~> 1.2"},
       {:bandit, "~> 1.5"},
       {:mdex, "~> 0.13"},
+      {:rustler, ">= 0.0.0", optional: true},
       {:mox, "~> 1.1", only: :test},
       {:phoenix_test_playwright, "~> 0.9", only: :test, runtime: false},
       {:dialyxir, "~> 1.3", only: :dev, runtime: false}
